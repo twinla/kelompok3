@@ -28,7 +28,15 @@
                 @elseif($isOwner) <a href="{{ route('chapters.create', $story) }}" class="btn btn-gold">+ Tambah Bab Pertama</a> @endif
                 @if($isOwner)
                     <a href="{{ route('stories.edit', $story) }}" class="btn btn-outline">Sunting Cerita</a>
-                    <form action="{{ route('stories.destroy', $story) }}" method="POST" onsubmit="return confirm('Hapus cerita ini beserta seluruh babnya?')">@csrf @method('DELETE')<button type="submit" class="btn btn-danger">Hapus</button></form>
+                @endif
+
+                @if($canDeleteStory)
+                    <form action="{{ route('stories.destroy', $story) }}" method="POST"
+                        onsubmit="return confirm('Hapus cerita ini beserta seluruh babnya?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Hapus</button>
+                    </form>
                 @endif
             </div>
             @if($story->user && auth()->check() && !$isOwner)
